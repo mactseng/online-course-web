@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的線上教學平台 | Apple Style</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 加入 Apple 專用的字體與平滑滾動 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fbfbfd;
+            color: #1d1d1f;
+        }
+    </style>
+</head>
+<div id="loginModal" class="hidden fixed inset-0 bg-gray-900/60 backdrop-blur-sm flex items-center justify-center z-[100] p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden transform transition-all">
+        <div class="p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">預約 OET 課程</h2>
+                <button onclick="toggleModal('loginModal')" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+            </div>
+            
+            <form id="appointmentForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">學生姓名 / 代號</label>
+                    <input type="text" id="studentId" placeholder="例如：Janice_01" class="w-full border border-gray-200 p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">聯絡 Email</label>
+                    <input type="email" placeholder="your@email.com" class="w-full border border-gray-200 p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">希望討論的時間 (Sydney Time)</label>
+                    <input type="datetime-local" id="prefTime" class="w-full border border-gray-200 p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-200">
+                    送出預約申請
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleModal(id) {
+        const modal = document.getElementById(id);
+        modal.classList.toggle('hidden');
+    }
+
+    // 模擬送出表單
+    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const id = document.getElementById('studentId').value;
+        const time = document.getElementById('prefTime').value;
+        alert(`預約已送出！\n學生代號：${id}\n我們會盡快與您確認並更新至下方行事曆。`);
+        toggleModal('loginModal');
+    });
+</script>
+<body>
+
+   <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
+    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
+        <div class="font-bold text-lg tracking-tight">OET Cozzy Janice</div>
+
+        <div class="flex items-center space-x-6">
+            <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-600">
+                <a href="#" class="hover:text-black transition">自我介紹</a>
+                <a href="#" class="hover:text-black transition">所有課程</a>
+                <a href="#" class="hover:text-black transition">Zoom 教室</a>
+                <a href="#" class="hover:text-black transition flex items-center text-base">🛒</a>
+            </div>
+
+            <button onclick="toggleModal('loginModal')" class="bg-black text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-gray-800 transition">
+                登入/註冊
+            </button>
+        </div>
+    </div>
+</nav>
+
+    <main class="pt-32 pb-20 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-8 leading-tight">
+    學無止境。<br>
+    從這裡開始<br>
+    你的OET學習之旅。
+</h1>
+            <p class="text-xl md:text-2xl text-gray-500 mb-10 font-light">
+                專業、簡約、高效的線上學習體驗。
+            </p>
+            <div class="flex justify-center space-x-4">
+                <a href="#" class="bg-blue-600 text-white px-8 py-3 rounded-full hover:bg-blue-700 transition">開始探索</a>
+                <a href="#" class="text-blue-600 px-8 py-3 hover:underline flex items-center">
+                    觀看介紹影片 
+                    <span class="ml-1">▶</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <section class="bg-white py-20 px-4">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-gray-50 p-10 rounded-3xl hover:shadow-xl transition duration-500 cursor-pointer">
+                <span class="text-orange-600 font-semibold text-sm">熱門課程</span>
+                <h3 class="text-3xl font-bold mt-2">OET 醫療英文入門</h3>
+                <p class="text-gray-500 mt-4">從基礎邏輯到實戰應用，掌握澳洲醫護英文必備技能。</p>
+                <button class="mt-8 bg-black text-white px-6 py-2 rounded-full">加入購物車</button>
+            </div>
+            
+            <div class="bg-gray-50 p-10 rounded-3xl hover:shadow-xl transition duration-500 cursor-pointer">
+                <span class="text-blue-600 font-semibold text-sm">即時互動</span>
+                <h3 class="text-3xl font-bold mt-2">1對1 線上諮詢</h3>
+                <p class="text-gray-500 mt-4">透過 Zoom 進行深度輔導，解決你學習上的疑難雜症。</p>
+                <button class="mt-8 border border-black px-6 py-2 rounded-full">預約 Zoom</button>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
